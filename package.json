@@ -1,0 +1,14 @@
+{
+  "name": "agent-lane",
+  "version": "0.8.0-alpha.8",
+  "private": true,
+  "type": "module",
+  "description": "Web AI calls local Codex tools directly, without a second model.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}

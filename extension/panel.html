@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AgentLane</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <main class="panel" aria-label="AgentLane 侧边栏">
+    <header class="p-head">
+      <div class="brand">
+        <img class="logo-tile" src="icons/arrow.svg" alt="" width="22" height="22">
+        <span class="brand-name">AgentLane</span>
+      </div>
+      <div id="status-scope" class="p-scope" role="status">
+        <span id="status-sq" class="sq idle" aria-hidden="true"></span>
+        <span id="status-text">未连接</span>
+      </div>
+    </header>
+
+    <section class="filter-row" aria-label="Agent 与目录操作">
+      <label class="sr-only" for="agent">本地工具</label>
+      <select id="agent" class="sr-only" tabindex="-1" aria-hidden="true">
+        <option value="codex" selected>OpenAI / Codex</option>
+      </select>
+
+      <div id="agent-dd" class="dd-wrap">
+        <button id="agent-btn" type="button" class="f-btn" aria-haspopup="dialog" aria-expanded="false">
+          <span class="sp-agent-icon sp-btn-icon" aria-hidden="true">
+            <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="#4A4A4A"><path d="M22.28 9.82a5.98 5.98 0 0 0-.52-4.91 6.05 6.05 0 0 0-6.51-2.9A6.07 6.07 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.910 6.05 6.05 0 0 0 6.52 2.9A5.98 5.98 0 0 0 13.26 24a6.060 6.060 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zm-9.02 12.61a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.54-3.01l.14.09 4.78 2.76a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.650zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0l-4.83-2.79A4.5 4.5 0 0 1 2.34 7.87zm16.6 3.86-5.84-3.39 2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.67a.79.79 0 0 0-.4-.67zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.39.68v6.72zm1.1-2.37 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5v-3z"/></svg>
+          </span>
+          <span id="agent-btn-label">Codex</span>
+          <svg class="chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+
+        <div id="agent-popover" class="searchable-popover" role="dialog" aria-label="选择本地 Agent">
+          <div class="sp-header-label">Agent</div>
+          <input type="text" class="sp-search-input" id="agent-search" placeholder="搜索 8 项..." autocomplete="off">
+          <div class="sp-list" id="agent-list" role="listbox">
+            <button type="button" class="sp-item active" data-agent="codex" data-ready="1" data-name="openai / codex" role="option" aria-selected="true">
+              <span class="sp-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+              <span class="sp-agent-icon" aria-hidden="true"><svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="#4A4A4A"><path d="M22.28 9.82a5.98 5.98 0 0 0-.52-4.91 6.05 6.05 0 0 0-6.51-2.9A6.07 6.07 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.910 6.05 6.05 0 0 0 6.52 2.9A5.98 5.98 0 0 0 13.26 24a6.060 6.060 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zm-9.02 12.61a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.54-3.01l.14.09 4.78 2.76a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.650zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0l-4.83-2.79A4.5 4.5 0 0 1 2.34 7.87zm16.6 3.86-5.84-3.39 2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.67a.79.79 0 0 0-.4-.67zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.39.68v6.72zm1.1-2.37 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5v-3z"/></svg></span>
+              <span>OpenAI / Codex</span>
+              <span id="codex-agent-tag" class="sp-tag">可用</span>
+            </button>
+            <button type="button" class="sp-item soon" data-agent="claude" data-ready="0" data-name="claude code" role="option" aria-selected="false">
+              <span class="sp-check" aria-hidden="true"></span>
+              <span class="sp-agent-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D96B43" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="2.2" x2="12" y2="21.8"/><line x1="2.2" y1="12" x2="21.8" y2="12"/><line x1="7.1" y1="3.5" x2="16.9" y2="20.5"/><line x1="3.5" y1="7.1" x2="20.5" y2="16.9"/><line x1="3.5" y1="16.9" x2="20.5" y2="7.1"/><line x1="7.1" y1="20.5" x2="16.8" y2="3.5"/></svg><span class="claude-term-badge">&gt;_</span></span>
+              <span>Claude Code</span>
+              <span class="sp-tag">未接入</span>
+            </button>
+            <button type="button" class="sp-item soon" data-agent="gemini" data-ready="0" data-name="gemini cli" role="option" aria-selected="false">
+              <span class="sp-check" aria-hidden="true"></span>
+              <span class="sp-agent-icon" aria-hidden="true"><svg width="13.5" height="13.5" viewBox="0 0 24 24"><defs><linearGradient id="ag-gg" x1="2" y1="4" x2="21" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#EA4335"/><stop offset=".35" stop-color="#FBBC04"/><stop offset=".68" stop-color="#34A853"/><stop offset="1" stop-color="#4285F4"/></linearGradient></defs><path d="M12 2C12 7.52 7.52 12 2 12C7.52 12 12 16.48 12 22C12 16.48 16.48 12 22 12C16.48 12 12 7.52 12 2Z" fill="url(#ag-gg)"/></svg></span>
+              <span>Gemini CLI</span>
+              <span class="sp-tag">未接入</span>
+            </button>
+            <button type="button" class="sp-item soon" data-agent="cursor" data-ready="0" data-name="cursor" role="option" aria-selected="false">
+              <span class="sp-check" aria-hidden="true"></span>
+              <span class="sp-agent-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="5" y="3" width="14" height="18" rx="1.5" fill="#525252"/><rect x="8.5" y="6.5" width="7" height="4.5" fill="#fff"/><rect x="8.5" y="11" width="7" height="6.5" fill="#D6D6D6"/></svg></span>
+              <span>Cursor</span>
+              <span class="sp-tag">未接入</span>
+            </button>
+            <button type="button" class="sp-item soon" data-agent="roo" data-ready="0" data-name="factory / roo" role="option" aria-selected="false">
+              <span class="sp-check" aria-hidden="true"></span>
+              <span class="sp-agent-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="#4A4A4A"><path d="M6 5h8v6h-5v7H6V5zm3 2.5v2h2.5v-2H9zm6.5 4.5H18v6h-2.5v-6z"/></svg></span>
+              <span>Factory / Roo</span>
+              <span class="sp-tag">未接入</span>
+            </button>
+            <button type="button" class="sp-item soon" data-agent="windsurf" data-ready="0" data-name="windsurf" role="option" aria-selected="false">
+              <span class="sp-check" aria-hidden="true"></span>
+              <span class="sp-agent-icon" aria-hidden="true"><svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="url(#ag-wg)" stroke-width="2" stroke-linecap="round"><defs><linearGradient id="ag-wg" x1="2" y1="12" x2="22" y2="12" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#EC4899"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs><line x1="4" y1="10" x2="4" y2="14"/><line x1="8" y1="6" x2="8" y2="18"/><line x1="12" y1="3.5" x2="12" y2="20.5"/><line x1="16" y1="7" x2="16" y2="17"/><line x1="20" y1="9.5" x2="20" y2="14.5"/></svg></span>
+              <span>Windsurf</span>
+              <span class="sp-tag">未接入</span>
+            </button>
+            <button type="button" class="sp-item soon" data-agent="kimi" data-ready="0" data-name="kimi" role="option" aria-selected="false">
+              <span class="sp-check" aria-hidden="true"></span>
+              <span class="sp-agent-icon" aria-hidden="true"><svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none"><path d="M6.5 5v14M6.5 12.2L15.2 5M10.2 9.2L16 19" stroke="#484848" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="5.5" r="2.2" fill="#3B82F6"/></svg></span>
+              <span>Kimi</span>
+              <span class="sp-tag">未接入</span>
+            </button>
+            <button type="button" class="sp-item soon" data-agent="antigravity" data-ready="0" data-name="antigravity" role="option" aria-selected="false">
+              <span class="sp-check" aria-hidden="true"></span>
+              <span class="sp-agent-icon" aria-hidden="true"><svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="ag-ag" x1="12" y1="3" x2="12" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#EF5350"/><stop offset=".35" stop-color="#FFA726"/><stop offset=".7" stop-color="#42A5F5"/><stop offset="1" stop-color="#5C6BC0"/></linearGradient></defs><path d="M12 3.5C9.2 3.5 6.8 11.5 3.5 19.5C5.6 19.5 7.2 17.5 8.6 14.5C9.8 11.9 10.9 10.5 12 10.5C13.1 10.5 14.2 11.9 15.4 14.5C16.8 17.5 18.4 19.5 20.5 19.5C17.2 11.5 14.8 3.5 12 3.5Z" fill="url(#ag-ag)"/></svg></span>
+              <span>Antigravity</span>
+              <span class="sp-tag">未接入</span>
+            </button>
+            <div class="sp-empty" id="agent-empty" hidden>无匹配 Agent</div>
+          </div>
+          <div class="sp-foot" id="agent-lock-foot" hidden>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <span>连接中，断开后可切换 Agent</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="pick-project" type="button" class="f-btn">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+        <span id="pick-project-label">选择文件夹…</span>
+      </button>
+      <button id="edit-project" type="button" class="f-btn">粘贴路径</button>
+    </section>
+
+    <section class="hero-card" aria-label="当前授权目录">
+      <div class="hero-top">
+        <span class="hero-label">当前授权目录</span>
+        <span id="project-mode-wrap" class="hero-mode" hidden>
+          <svg id="mode-icon-rw" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M15.5 4.5l4 4L9 19H5v-4L15.5 4.5z"/></svg>
+          <svg id="mode-icon-ro" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/></svg>
+          <span id="project-mode">只读</span>
+        </span>
+      </div>
+      <div id="project-name" class="hero-name empty">未读取（连接或选择目录后显示）</div>
+      <div id="project-path" class="hero-path" hidden></div>
+      <div id="project-editor" class="editor" hidden>
+        <input id="project-input" type="text" placeholder="粘贴本地目录路径，如 C:\Users\...\Study_Note" maxlength="4096">
+        <button id="save-project" type="button" class="f-btn dark">应用</button>
+        <button id="cancel-project" type="button" class="f-btn">取消</button>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-bottom">
+        <div>
+          <div class="hb-title">连接状态</div>
+          <div id="hb-note" class="hb-note">连接一次，ChatGPT 与 Gemini 共享</div>
+        </div>
+        <div id="hb-value" class="hb-value idle">未连接</div>
+      </div>
+    </section>
+
+    <button id="toggle" type="button" class="primary">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 7.5a8 8 0 1 0 11.4 0"/></svg>
+      <span id="toggle-label">连接本地工具</span>
+    </button>
+    <p id="connection" class="p-msg" role="status">连接后，网页 AI 可读取授权目录，命令与写入需逐次审批。</p>
+
+    <section class="section" aria-label="网页入口">
+      <div class="section-header">
+        <span class="section-title">网页入口</span>
+        <span class="section-meta">共享同一本地连接</span>
+      </div>
+      <div class="lane-item" data-site="chatgpt">
+        <div class="lane-row">
+          <span class="lane-name">
+            <span id="lane-sq-chatgpt" class="sq idle" aria-hidden="true"></span>
+            ChatGPT
+            <span class="site-badge site-badge-chatgpt" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/></svg></span>
+          </span>
+          <span class="lane-stat">
+            <span id="lane-cur-chatgpt" class="lane-cur" hidden>当前标签页</span>
+            <b id="lane-state-chatgpt">未连接</b>
+          </span>
+        </div>
+        <div class="track"><div id="lane-fill-chatgpt" class="fill"></div></div>
+      </div>
+      <div class="lane-item" data-site="gemini">
+        <div class="lane-row">
+          <span class="lane-name">
+            <span id="lane-sq-gemini" class="sq idle" aria-hidden="true"></span>
+            Gemini
+            <span class="site-badge site-badge-gemini" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="#4C8DF6"><path d="M12 2c.8 5.3 4.7 9.2 10 10-5.3.8-9.2 4.7-10 10-.8-5.3-4.7-9.2-10-10 5.3-.8 9.2-4.7 10-10z"/></svg></span>
+          </span>
+          <span class="lane-stat">
+            <span id="lane-cur-gemini" class="lane-cur" hidden>当前标签页</span>
+            <b id="lane-state-gemini">未连接</b>
+          </span>
+        </div>
+        <div class="track"><div id="lane-fill-gemini" class="fill"></div></div>
+      </div>
+    </section>
+
+    <section id="attention-section" class="section" aria-label="需要处理" hidden>
+      <div class="section-header">
+        <span class="section-title">需要处理</span>
+        <span id="attention-count" class="section-meta"></span>
+      </div>
+      <div id="error-card" class="alert berry" role="alert" hidden>
+        <div class="alert-t"><span class="sq berry" aria-hidden="true"></span><span id="error-title">需要处理</span></div>
+        <p id="error"></p>
+        <div id="error-acts" class="acts" hidden>
+          <button id="retry" type="button" class="f-btn dark" hidden>重新检查页面入口</button>
+          <button id="recover" type="button" class="f-btn" hidden>结束本轮并保留结果</button>
+        </div>
+      </div>
+      <div id="unknown-card" class="alert amber" hidden>
+        <div class="alert-t"><span class="sq amber" aria-hidden="true"></span><span>本地状态未确认</span></div>
+        <p>上一次调用的结果未确认，核对本地文件后再解除锁定，避免重复执行。</p>
+        <div class="acts">
+          <button id="acknowledge-unknown" type="button" class="f-btn dark" hidden>已核对，解除锁定</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="approvals-section" class="section" aria-label="待审批" hidden>
+      <div class="section-header">
+        <span class="section-title">待审批<span id="approvals-count" class="count">0</span></span>
+        <span class="section-meta">仅你可以批准</span>
+      </div>
+      <div id="approvals" aria-live="polite"></div>
+    </section>
+
+    <section id="result-wrap" class="section" hidden>
+      <details id="result-section" class="result" hidden>
+        <summary>
+          <span>保留的执行反馈</span>
+          <span id="result-size" class="section-meta"></span>
+        </summary>
+        <pre id="result"></pre>
+        <div class="row">
+          <button id="copy" type="button" class="f-btn">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5h10"/></svg>
+            <span id="copy-label">复制反馈</span>
+          </button>
+        </div>
+      </details>
+    </section>
+
+    <footer class="p-foot">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#D95F38" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/></svg>
+      <div class="p-foot-copy">
+        <span>网页 AI 调用本地工具，真实输出返回原对话。权限由本机配置决定。</span>
+        <div id="host-meta" class="p-host" hidden></div>
+      </div>
+    </footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="panel.js"></script>
+</body>
+</html>
